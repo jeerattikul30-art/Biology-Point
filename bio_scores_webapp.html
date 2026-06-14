@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คะแนนรายวิชาชีววิทยา ชั้นมัธยมศึกษาปีที่ 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f0fdf4;
+            color: #1e293b;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Bright & Vibrant Liquid Glass Background */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #e0e7ff 100%);
+        }
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: move 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #34d399; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #38bdf8; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background: #f472b6; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; animation-delay: -10s; }
+
+        @keyframes move {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(5%, 10%) scale(1.1) rotate(45deg); }
+            100% { transform: translate(-5%, -5%) scale(0.9) rotate(-20deg); }
+        }
+
+        /* 3D Biology Cells Decoration */
+        .cell-3d {
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: 
+                10px 10px 20px rgba(0,0,0,0.1), 
+                inset -10px -10px 20px rgba(0,0,0,0.15),
+                inset 10px 10px 20px rgba(255,255,255,0.6);
+            animation: float 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 0;
+            opacity: 0.9;
+        }
+        .cell-3d::after {
+            content: '';
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), var(--nucleus-color));
+            border-radius: 50%;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.2), 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .cell-green { background: #6ee7b7; --nucleus-color: #047857; }
+        .cell-blue { background: #7dd3fc; --nucleus-color: #0369a1; }
+        .cell-pink { background: #f9a8d4; --nucleus-color: #be185d; }
+        .cell-yellow { background: #fde047; --nucleus-color: #a16207; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* iOS Liquid Glass Elements (Pill Shape) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+            border-radius: 2rem;
+        }
+        
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 9999px; /* Capsule shape */
+            box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            color: #334155;
+            font-weight: 500;
+        }
+        
+        .glass-pill:focus-within, .glass-pill:hover {
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 20px -3px rgba(52, 211, 153, 0.2);
+        }
+
+        /* Hide scrollbar for horizontal scroll areas */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        input.transparent-input, select.transparent-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            color: #334155;
+        }
+        
+        select.transparent-input {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        /* Responsive Table Styles */
+        .table-container {
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .table-container::-webkit-scrollbar { display: none; }
+
+        table { border-collapse: separate; border-spacing: 0; width: 100%; }
+        
+        th {
+            background: rgba(255, 255, 255, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 0.5rem 0.125rem;
+            font-weight: 600;
+            color: #475569;
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            backdrop-filter: blur(10px);
+            font-size: 11px;
+            line-height: 1.2;
+        }
+        
+        td {
+            padding: 0.5rem 0.125rem;
+            border-bottom: 1px solid rgba(241, 245, 249, 0.5);
+            text-align: center;
+            vertical-align: middle;
+            font-size: 12px;
+            word-break: break-word;
+        }
+        
+        @media (min-width: 640px) {
+            th { padding: 1rem 0.5rem; font-size: 14px; }
+            td { padding: 0.875rem 0.5rem; font-size: 14px; }
+        }
+        @media (min-width: 1024px) {
+            th { padding: 1rem; font-size: 15px; }
+            td { padding: 0.875rem 1rem; font-size: 15px; }
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255, 255, 255, 0.6); }
+
+        /* Status Colors */
+        .status-pass { background-color: rgba(220, 252, 231, 0.8); color: #166534; font-weight: 600; }
+        .status-fail { background-color: rgba(254, 240, 138, 0.8); color: #854d0e; font-weight: 600; }
+        .status-absent { background-color: rgba(254, 226, 226, 0.8); color: #b91c1c; font-weight: 600; }
+        .status-neutral { color: #334155; font-weight: 500; }
+        
+        /* Loader */
+        .loader {
+            border: 4px solid rgba(16, 185, 129, 0.2);
+            border-left-color: #10b981;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-400 selection:text-white">
+
+    <!-- Background -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-2 md:px-6 py-4 md:py-8 relative z-10 w-full flex flex-col gap-6">
+        
+        <!-- Header -->
+        <header class="relative text-center glass-panel p-6 md:p-10 overflow-hidden mx-1 md:mx-0">
+            <!-- 3D Cells Background Decoration -->
+            <div class="cell-3d cell-green w-14 h-14 md:w-24 md:h-24 top-2 left-2 md:top-4 md:left-8" style="animation-delay: 0s;"></div>
+            <div class="cell-3d cell-blue w-20 h-20 md:w-32 md:h-32 -bottom-6 right-0 md:right-10" style="animation-delay: -2s;"></div>
+            <div class="cell-3d cell-pink w-10 h-10 md:w-16 md:h-16 top-4 right-12 md:top-8 md:right-32" style="animation-delay: -4s;"></div>
+            <div class="cell-3d cell-yellow w-12 h-12 md:w-20 md:h-20 bottom-4 left-10 md:left-32" style="animation-delay: -1s;"></div>
+            
+            <div class="relative z-10">
+                <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-2 md:mb-3 text-slate-800 drop-shadow-sm">คะแนนรายวิชาชีววิทยา</h1>
+                <h2 class="text-lg md:text-2xl text-emerald-600 font-semibold mb-1">ชั้นมัธยมศึกษาปีที่ 5</h2>
+                <h3 class="text-sm md:text-xl text-slate-600 font-medium">ครูประจำวิชา นายจีรัฐติกุล สีระสูงเนิน</h3>
+            </div>
+        </header>
+
+        <!-- Toolbar (Controls Left, Legend Right) -->
+        <div class="flex flex-col xl:flex-row justify-between items-center gap-4 md:gap-6 mx-1 md:mx-0 w-full">
+            
+            <!-- Left Side: Controls -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 w-full xl:w-auto shrink-0">
+                <!-- Search Box -->
+                <div class="glass-pill flex items-center px-4 h-11 w-full sm:w-64 shadow-sm transition-all focus-within:ring-2 focus-within:ring-emerald-400/30">
+                    <svg class="w-5 h-5 text-slate-400 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="ค้นหา ชื่อ, สกุล..." class="transparent-input h-full text-sm placeholder-slate-400 w-full">
+                </div>
+
+                <!-- Class Filter -->
+                <div class="glass-pill flex items-center px-4 h-11 w-full sm:w-40 relative shadow-sm transition-all hover:bg-white/80 cursor-pointer shrink-0">
+                    <select id="classFilter" class="transparent-input h-full text-sm pr-8 w-full cursor-pointer">
+                        <option value="all">ทุกห้อง</option>
+                        <option value="1">ม.5/1</option>
+                        <option value="2">ม.5/2</option>
+                        <option value="3">ม.5/3</option>
+                        <option value="4">ม.5/4</option>
+                    </select>
+                    <svg class="w-4 h-4 text-slate-500 absolute right-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+
+                <!-- Summary Button -->
+                <button onclick="openSummaryModal()" class="glass-pill flex items-center justify-center gap-2 px-5 h-11 w-full sm:w-auto hover:bg-white/90 text-sm font-medium group shrink-0 shadow-sm transition-all text-sky-600">
+                    <svg class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span>สรุปข้อมูล</span>
+                </button>
+
+                <!-- Refresh Button -->
+                <button onclick="fetchData()" class="glass-pill flex items-center justify-center gap-2 px-5 h-11 w-full sm:w-auto hover:bg-white/90 text-sm font-medium group shrink-0 shadow-sm transition-all">
+                    <svg class="w-5 h-5 text-emerald-500 group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>อัพเดตข้อมูล</span>
+                </button>
+            </div>
+
+            <!-- Right Side: Legend -->
+            <div class="glass-pill flex items-center gap-3 md:gap-4 px-4 h-11 w-full xl:w-auto shadow-sm overflow-x-auto whitespace-nowrap no-scrollbar shrink-0 border border-white/70">
+                <span class="text-sm font-bold text-slate-700 tracking-wide border-r border-slate-300/60 pr-3 mr-1">หมายเหตุ:</span>
+                
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="w-3.5 h-3.5 rounded-full bg-[#dcfce7] border border-[#86efac] shadow-sm shrink-0"></div>
+                    <span class="text-sm text-slate-600 font-medium">สอบผ่าน</span>
+                </div>
+                
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="w-3.5 h-3.5 rounded-full bg-[#fef08a] border border-[#fde047] shadow-sm shrink-0"></div>
+                    <span class="text-sm text-slate-600 font-medium">สอบตกรอแก้</span>
+                </div>
+                
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="w-3.5 h-3.5 rounded-full bg-[#fee2e2] border border-[#fca5a5] shadow-sm shrink-0"></div>
+                    <span class="text-sm text-slate-600 font-medium">ขาดสอบ</span>
+                </div>
+                
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center justify-center w-4 h-4 rounded bg-[#ecfdf5] border border-[#a7f3d0] shrink-0">
+                        <svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <span class="text-sm text-slate-600 font-medium">ส่งงานแล้ว</span>
+                </div>
+                
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center justify-center w-4 h-4 rounded bg-[#fef2f2] border border-[#fecaca] shrink-0">
+                        <svg class="w-3 h-3 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </div>
+                    <span class="text-sm text-slate-600 font-medium">ยังไม่ส่งงาน</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="flex flex-col items-center justify-center py-20 glass-panel mx-1 md:mx-0">
+            <div class="loader mb-4"></div>
+            <p class="text-emerald-600 animate-pulse text-sm md:text-base font-medium">กำลังโหลดข้อมูลคะแนน...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorMessage" class="hidden glass-panel border-red-300 bg-red-50/80 text-center p-6 mx-1 md:mx-0">
+            <p class="text-red-600 text-sm md:text-base font-medium"></p>
+        </div>
+
+        <!-- No Results State -->
+        <div id="noResults" class="hidden text-center py-16 glass-panel mx-1 md:mx-0">
+            <div class="w-16 h-16 bg-white/50 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner">
+                <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+            <p class="text-base text-slate-500 font-medium">ไม่พบข้อมูลนักเรียน</p>
+        </div>
+
+        <!-- Results Table -->
+        <div id="resultsContainer" class="hidden glass-panel table-container mx-1 md:mx-0">
+            <table id="dataTable" class="w-full">
+                <thead id="tableHead">
+                    <!-- Headers injected here -->
+                </thead>
+                <tbody id="tableBody" class="text-slate-700">
+                    <!-- Data injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary Modal -->
+        <div id="summaryModal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeSummaryModal()"></div>
+            
+            <!-- Modal Content -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[95%] max-w-2xl max-h-[90vh] overflow-y-auto no-scrollbar glass-panel p-6 shadow-2xl flex flex-col">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center mb-6 border-b border-slate-200/50 pb-4 shrink-0">
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-slate-800">สรุปข้อมูลสถิติ</h2>
+                        <p id="summarySubtitle" class="text-slate-500 text-sm mt-1"></p>
+                    </div>
+                    <button onclick="closeSummaryModal()" class="p-2 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-500 rounded-full transition-colors shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                
+                <!-- Modal Body -->
+                <div id="summaryContent" class="flex flex-col gap-6 overflow-y-auto no-scrollbar pr-2 pb-4">
+                    <!-- Stats will be injected here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const SHEET_ID = '1sNjS8BpTMF76ADIb5TdgP_L2OGyZSuPxmFlV85uS7QM';
+        const SHEET_NAME = 'คะแนนห้องรวม';
+        const URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+        let globalData = [];
+        let globalHeaders = [];
+        let globalFilteredData = [];
+
+        // ลบข้อความขาดสอบออก ให้เหลือแต่ string ว่างๆ เพื่อโชว์แค่สีแดง
+        const missingHTML = ``;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchData();
+            document.getElementById('searchInput').addEventListener('input', applyFilters);
+            document.getElementById('classFilter').addEventListener('change', applyFilters);
+        });
+
+        async function fetchData() {
+            const loading = document.getElementById('loading');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const errorMessage = document.getElementById('errorMessage');
+            const noResults = document.getElementById('noResults');
+
+            loading.classList.remove('hidden');
+            resultsContainer.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+            noResults.classList.add('hidden');
+
+            try {
+                const response = await fetch(URL);
+                if (!response.ok) throw new Error('Network response was not ok');
+                
+                const text = await response.text();
+                const jsonText = text.substring(47).slice(0, -2);
+                const json = JSON.parse(jsonText);
+
+                processGvizJson(json);
+                loading.classList.add('hidden');
+                
+                document.getElementById('searchInput').value = '';
+                document.getElementById('classFilter').value = 'all';
+                
+                applyFilters();
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                loading.classList.add('hidden');
+                errorMessage.querySelector('p').innerText = "ไม่สามารถเชื่อมต่อข้อมูลได้ กรุณาลองใหม่อีกครั้ง หรือตรวจสอบสิทธิ์ของ Sheet";
+                errorMessage.classList.remove('hidden');
+            }
+        }
+
+        function processGvizJson(json) {
+            globalData = [];
+            globalHeaders = json.table.cols.map(c => c ? c.label : '').map(h => h.trim());
+            let startIndex = 0;
+
+            if (globalHeaders.every(h => h === '')) {
+                globalHeaders = json.table.rows[0].c.map(cell => cell ? (cell.v || '').toString().trim() : '');
+                startIndex = 1;
+            }
+
+            for (let i = startIndex; i < json.table.rows.length; i++) {
+                let row = json.table.rows[i];
+                if (!row || !row.c) continue;
+
+                let rowData = {};
+                let isEmptyRow = true;
+                
+                globalHeaders.forEach((header, index) => {
+                    let cell = row.c[index];
+                    let val = cell ? (cell.f ? cell.f : cell.v) : '';
+                    if (val === null) val = '';
+                    
+                    if (header !== '') {
+                        rowData[header] = val;
+                        if (val !== '') isEmptyRow = false;
+                    }
+                });
+
+                if (!isEmptyRow) {
+                    globalData.push(rowData);
+                }
+            }
+            globalHeaders = globalHeaders.filter(h => h !== '');
+        }
+
+        function applyFilters() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+            const selectedClass = document.getElementById('classFilter').value;
+            let classColName = globalHeaders.find(h => h.includes('ชั้น'));
+
+            const filteredData = globalData.filter(student => {
+                let classMatch = true;
+                if (selectedClass !== 'all' && classColName) {
+                    let studentClass = String(student[classColName]).trim();
+                    classMatch = (studentClass === selectedClass) || (studentClass === `5/${selectedClass}`) || (studentClass === `ม.5/${selectedClass}`);
+                }
+
+                let searchMatch = true;
+                if (searchQuery) {
+                    const idKeys = globalHeaders.filter(k => k.includes('ชื่อ') || k.includes('สกุล') || k.includes('ชั้น') || k.includes('เลขที่'));
+                    searchMatch = idKeys.some(k => String(student[k]).toLowerCase().includes(searchQuery));
+                }
+
+                return classMatch && searchMatch;
+            });
+
+            globalFilteredData = filteredData;
+            renderTable(filteredData);
+        }
+
+        function createResponsiveHeader(header) {
+            let mobileHeader = header;
+            mobileHeader = mobileHeader.replace(/บทที่\s?/g, 'บ.');
+            mobileHeader = mobileHeader.replace('กลางภาค', 'กลาง');
+            mobileHeader = mobileHeader.replace('ปลายภาค', 'ปลาย');
+            mobileHeader = mobileHeader.replace('นามสกุล', 'สกุล');
+            mobileHeader = mobileHeader.replace('เลขที่', 'เลข');
+            
+            if (header === mobileHeader) return header;
+            return `<span class="hidden sm:inline">${header}</span><span class="sm:hidden">${mobileHeader}</span>`;
+        }
+
+        function renderTable(data) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const noResults = document.getElementById('noResults');
+            const tableHead = document.getElementById('tableHead');
+            const tableBody = document.getElementById('tableBody');
+            
+            tableHead.innerHTML = '';
+            tableBody.innerHTML = '';
+
+            if (data.length === 0) {
+                resultsContainer.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+
+            const headerRow = document.createElement('tr');
+            globalHeaders.forEach(header => {
+                const th = document.createElement('th');
+                th.innerHTML = createResponsiveHeader(header);
+                
+                // ชิดซ้ายและไม่ตัดคำสำหรับชื่อและนามสกุล
+                if (header.includes('ชื่อ') || header.includes('สกุล')) {
+                    th.style.textAlign = 'left';
+                    th.classList.add('px-2', 'sm:px-4', 'whitespace-nowrap');
+                }
+                headerRow.appendChild(th);
+            });
+            tableHead.appendChild(headerRow);
+
+            data.forEach((student, index) => {
+                const tr = document.createElement('tr');
+                if(index % 2 === 0) tr.classList.add('bg-white/30');
+                else tr.classList.add('bg-transparent');
+
+                globalHeaders.forEach(key => {
+                    const td = document.createElement('td');
+                    const val = student[key];
+                    let displayVal = val;
+                    let cellClass = 'status-neutral';
+
+                    // ชิดซ้ายและไม่ตัดคำสำหรับชื่อและนามสกุล
+                    if (key.includes('ชื่อ') || key.includes('สกุล')) {
+                        td.style.textAlign = 'left';
+                        td.classList.add('font-medium', 'text-slate-800', 'px-2', 'sm:px-4', 'whitespace-nowrap');
+                    }
+
+                    if (key.includes('บทที่')) {
+                        let num = parseFloat(val);
+                        if (val === '' || val === null || isNaN(num)) {
+                            cellClass = 'status-absent';
+                            displayVal = missingHTML;
+                        } else if (num >= 10) {
+                            cellClass = 'status-pass';
+                        } else {
+                            cellClass = 'status-fail';
+                        }
+                    } 
+                    else if (key.includes('งาน')) {
+                        if (val === '' || val === null) {
+                            cellClass = 'status-neutral bg-red-50/50';
+                            // ใส่ไอคอนกากบาทสีแดง
+                            displayVal = `<div class="mx-auto w-4 h-4 md:w-5 md:h-5 rounded bg-[#fef2f2] border border-[#fecaca] flex items-center justify-center"><svg class="w-3 h-3 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg></div>`;
+                        } else {
+                            cellClass = 'status-neutral bg-emerald-50/50';
+                            // ใส่ไอคอนติ๊กถูกสีเขียว
+                            displayVal = `<div class="mx-auto w-4 h-4 md:w-5 md:h-5 rounded bg-[#ecfdf5] border border-[#a7f3d0] flex items-center justify-center"><svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>`;
+                        }
+                    }
+                    else if (key.includes('กลางภาค')) {
+                        let num = parseFloat(val);
+                        if (val === '' || val === null || isNaN(num)) {
+                            cellClass = 'status-absent';
+                            displayVal = missingHTML;
+                        } else if (num >= 12) {
+                            cellClass = 'status-pass';
+                        } else {
+                            cellClass = 'status-fail';
+                        }
+                    }
+                    else if (key.includes('ปลายภาค')) {
+                        let num = parseFloat(val);
+                        if (val === '' || val === null || isNaN(num)) {
+                            cellClass = 'status-absent';
+                            displayVal = missingHTML;
+                        } else {
+                            displayVal = val;
+                        }
+                    }
+                    else {
+                        if (val === '' || val === null) displayVal = '-';
+                    }
+
+                    if (cellClass !== 'status-neutral') {
+                        td.className = cellClass;
+                    } else if (key.includes('งาน')) {
+                        td.className = cellClass;
+                    } else {
+                        td.classList.add('status-neutral');
+                    }
+
+                    td.innerHTML = displayVal;
+                    tr.appendChild(td);
+                });
+                
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // --- Summary Modal Functions ---
+        function openSummaryModal() {
+            const modal = document.getElementById('summaryModal');
+            modal.classList.remove('hidden');
+            // Allow display block to apply before changing opacity for transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.classList.add('opacity-100');
+            }, 10);
+            
+            generateSummaryHTML();
+        }
+
+        function closeSummaryModal() {
+            const modal = document.getElementById('summaryModal');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function generateSummaryHTML() {
+            const content = document.getElementById('summaryContent');
+            const subtitle = document.getElementById('summarySubtitle');
+            
+            const selectedClass = document.getElementById('classFilter').value;
+            const classText = selectedClass === 'all' ? 'รวมทุกห้อง' : `ม.5/${selectedClass}`;
+            subtitle.innerText = `ข้อมูลจากนักเรียนทั้งหมด ${globalFilteredData.length} คน (${classText})`;
+
+            if (globalFilteredData.length === 0) {
+                content.innerHTML = '<div class="text-center text-slate-500 py-10 bg-white/50 rounded-2xl">ไม่มีข้อมูลสำหรับแสดงผล กรุณาตรวจสอบการกรองข้อมูล</div>';
+                return;
+            }
+
+            // Object สำหรับเก็บสถิติ
+            let stats = { chapters: {}, tasks: {}, midterm: {} };
+            
+            // 1. สร้างโครงสร้างตัวแปรเก็บสถิติตามหัวข้อที่มีในตาราง
+            globalHeaders.forEach(key => {
+                if (key.includes('บทที่')) {
+                    stats.chapters[key] = { pass: 0, fail: 0, absent: 0 };
+                } else if (key.includes('งาน')) {
+                    stats.tasks[key] = { submitted: 0, missing: 0 };
+                } else if (key.includes('กลางภาค')) {
+                    stats.midterm[key] = { pass: 0, fail: 0, absent: 0 };
+                }
+            });
+
+            // 2. วนลูปนับคะแนน
+            globalFilteredData.forEach(student => {
+                globalHeaders.forEach(key => {
+                    let val = student[key];
+                    if (key.includes('บทที่')) {
+                        let num = parseFloat(val);
+                        if (val === '' || val === null || isNaN(num)) stats.chapters[key].absent++;
+                        else if (num >= 10) stats.chapters[key].pass++;
+                        else stats.chapters[key].fail++;
+                    } else if (key.includes('งาน')) {
+                        if (val === '' || val === null) stats.tasks[key].missing++;
+                        else stats.tasks[key].submitted++;
+                    } else if (key.includes('กลางภาค')) {
+                        let num = parseFloat(val);
+                        if (val === '' || val === null || isNaN(num)) stats.midterm[key].absent++;
+                        else if (num >= 12) stats.midterm[key].pass++;
+                        else stats.midterm[key].fail++;
+                    }
+                });
+            });
+
+            // 3. สร้าง HTML สำหรับแสดงผล
+            let html = '';
+
+            // 3.1 สรุปคะแนนรายบท
+            if (Object.keys(stats.chapters).length > 0) {
+                html += `
+                <div class="mb-2">
+                    <h3 class="font-bold text-lg text-emerald-700 border-l-4 border-emerald-500 pl-3 mb-4">คะแนนสอบ (แต่ละบท)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                `;
+                Object.keys(stats.chapters).forEach(k => {
+                    let s = stats.chapters[k];
+                    html += `
+                        <div class="bg-white/80 p-4 rounded-2xl border border-emerald-100 shadow-sm transition hover:shadow-md">
+                            <h4 class="font-semibold text-slate-700 mb-3">${k}</h4>
+                            <div class="flex justify-between items-center">
+                                <div class="flex flex-col items-center"><span class="text-emerald-700 font-bold bg-emerald-100 px-3 py-1 rounded-full shadow-inner">${s.pass}</span><span class="text-[11px] text-slate-500 mt-1 font-medium">ผ่าน</span></div>
+                                <div class="flex flex-col items-center"><span class="text-yellow-700 font-bold bg-yellow-100 px-3 py-1 rounded-full shadow-inner">${s.fail}</span><span class="text-[11px] text-slate-500 mt-1 font-medium">ตก/แก้</span></div>
+                                <div class="flex flex-col items-center"><span class="text-red-600 font-bold bg-red-100 px-3 py-1 rounded-full shadow-inner">${s.absent}</span><span class="text-[11px] text-slate-500 mt-1 font-medium">ขาดสอบ</span></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            }
+
+            // 3.2 สรุปการส่งงาน
+            if (Object.keys(stats.tasks).length > 0) {
+                html += `
+                <div class="mb-2">
+                    <h3 class="font-bold text-lg text-blue-700 border-l-4 border-blue-500 pl-3 mb-4">สถานะการส่งงาน</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                `;
+                Object.keys(stats.tasks).forEach(k => {
+                    let s = stats.tasks[k];
+                    let percentSubmitted = (s.submitted + s.missing) === 0 ? 0 : Math.round((s.submitted / (s.submitted + s.missing)) * 100);
+                    
+                    html += `
+                        <div class="bg-white/80 p-3.5 rounded-2xl border border-blue-100 shadow-sm flex flex-col gap-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-sm text-slate-700 truncate w-3/5" title="${k}">${k}</h4>
+                                <span class="text-xs font-bold text-blue-500 bg-blue-50 px-2 py-0.5 rounded-md">${percentSubmitted}%</span>
+                            </div>
+                            <div class="flex gap-2 w-full mt-1">
+                                <div class="flex-1 flex justify-between items-center text-xs font-medium bg-emerald-50 text-emerald-700 px-2 py-1.5 rounded-lg border border-emerald-100">
+                                    <span>ส่งแล้ว</span> <span class="font-bold">${s.submitted}</span>
+                                </div>
+                                <div class="flex-1 flex justify-between items-center text-xs font-medium bg-red-50 text-red-600 px-2 py-1.5 rounded-lg border border-red-100">
+                                    <span>ไม่ส่ง</span> <span class="font-bold">${s.missing}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            }
+
+            // 3.3 สรุปกลางภาค
+            if (Object.keys(stats.midterm).length > 0) {
+                html += `
+                <div>
+                    <h3 class="font-bold text-lg text-purple-700 border-l-4 border-purple-500 pl-3 mb-4">สอบกลางภาค</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                `;
+                Object.keys(stats.midterm).forEach(k => {
+                    let s = stats.midterm[k];
+                    html += `
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-2xl border border-purple-200 shadow-sm">
+                            <h4 class="font-semibold text-purple-900 mb-3">${k}</h4>
+                            <div class="flex justify-between items-center">
+                                <div class="flex flex-col items-center"><span class="text-emerald-700 font-bold bg-emerald-100 px-4 py-1 rounded-full shadow-inner">${s.pass}</span><span class="text-[11px] text-slate-600 mt-1 font-medium">ผ่าน</span></div>
+                                <div class="flex flex-col items-center"><span class="text-yellow-700 font-bold bg-yellow-100 px-4 py-1 rounded-full shadow-inner">${s.fail}</span><span class="text-[11px] text-slate-600 mt-1 font-medium">ตก/แก้</span></div>
+                                <div class="flex flex-col items-center"><span class="text-red-600 font-bold bg-red-100 px-4 py-1 rounded-full shadow-inner">${s.absent}</span><span class="text-[11px] text-slate-600 mt-1 font-medium">ขาดสอบ</span></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            }
+
+            content.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
